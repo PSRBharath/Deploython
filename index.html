@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puligadda Sri Rama Bharath | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <img src="profile.jpeg" alt="Profile Photo" class="profile-pic" />
+    <h1>Hi, I'm <span class="highlight">Puligadda Sri Rama Bharath</span></h1>
+    <h2><span id="typing"></span></h2>
+
+    <!-- Download and Share Buttons -->
+    <div class="btn-container">
+      <button id="downloadBtn">📥 Download Portfolio</button>
+      <button id="shareBtn">🔗 Share Portfolio</button>
+    </div>
+  </section>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" class="section fade-in">
+    <h2>About Me</h2>
+    <p>
+      I'm an undergraduate at KL University, Hyderabad, passionate about building impactful tech projects.
+      My interests span from Arduino-based innovations and event management apps to cultural heritage
+      preservation. I aim to merge creativity, culture, and technology to create a smarter, connected future.
+    </p>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section id="projects" class="section fade-in">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="card">
+        <h3>Evently App</h3>
+        <p>Event management app with Firebase backend and Expo frontend.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Lights</h3>
+        <p>Arduino-powered IoT lighting system with mobile control.</p>
+      </div>
+      <div class="card">
+        <h3>Vision Viksit Bharat 2047</h3>
+        <p>Proposal on preserving India’s cultural heritage through innovation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section id="skills" class="section fade-in">
+    <h2>Skills</h2>
+    <ul class="skills-list">
+      <li>Java</li>
+      <li>HTML & CSS</li>
+      <li>Firebase</li>
+      <li>Arduino</li>
+      <li>PCB Design</li>
+      <li>Project Management</li>
+    </ul>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact" class="section fade-in">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:sriramabharathp@gmail.com">sriramabharathp@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/">github.com/YourUsername</a></p>
+    <p>LinkedIn: <a href="https://linkedin.com/">linkedin.com/in/YourProfile</a></p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2025 Puligadda Sri Rama Bharath | Built for Hackathons 🚀</p>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Typing animation
+    const texts = ["Developer", "Innovator", "Flutist", "Engineer"];
+    let index = 0, charIndex = 0;
+    const typing = document.getElementById("typing");
+
+    function type() {
+      if (charIndex < texts[index].length) {
+        typing.textContent += texts[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, 100);
+      } else {
+        setTimeout(erase, 1500);
+      }
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        typing.textContent = texts[index].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, 50);
+      } else {
+        index = (index + 1) % texts.length;
+        setTimeout(type, 300);
+      }
+    }
+    type();
+
+    // Download portfolio
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.href = "Puligadda_SriRama_Bharath_Portfolio.pdf"; // replace with your PDF filename
+      link.download = "Puligadda_SriRama_Bharath_Portfolio.pdf";
+      link.click();
+    });
+
+    // Share portfolio
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: "Puligadda Sri Rama Bharath Portfolio",
+        text: "Check out my hackathon portfolio!",
+        url: window.location.href,
+      };
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        alert("Sharing not supported on this device.");
+      }
+    });
+  </script>
+</body>
+</html>
